@@ -8,6 +8,7 @@ excerpt: Вода через всасывающий патрубок насос�
   и под действием вращающихся лопаток испытывает положительное ускорение. В
   диффузоре кинетическая энергия потока преобразуется в…
 cover: /img/netcat/f/2555-569-grunf-ris009.jpg
+source: "Grundfos. Теория перекачивания жидкости"
 old: /publikatsii/teoriya-perekachivaniya-zhidkostey-tsentrobezhnye-nasosy.html
 netcatId: 569
 imported: true
@@ -83,7 +84,6 @@ imported: true
 ![](/img/uploads/grunf_ris021.jpg)
 
 
-<p>По материлам: Grundfos. Теория перекачивания жидкости.&nbsp;</p>
 <h2><strong>Рекомендуем ознакомиться:</strong></h2>
 <p><a href="/publikatsii/fontan-proektirovanie-i-gidravlicheskiy-raschet/" target="_blank" rel="noopener"><strong>Фонтан: проектирование и гидравлический расчет</strong></a></p>
 <p><a href="/publikatsii/vodoemy-ih-naznachenie-i-klassifikatsiya/" target="_blank" rel="noopener"><strong>Водоемы, их назначение и классификация</strong></a></p>
