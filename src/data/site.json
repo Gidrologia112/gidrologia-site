@@ -2,6 +2,7 @@
   "company": "Гидрология",
   "tagline": "бассейны, водоёмы, фонтаны",
   "since": 2012,
+  "watermark": true,
   "contacts": {
     "phoneSpb": "+7 812 748-22-44",
     "phoneSpbHref": "tel:+78127482244",

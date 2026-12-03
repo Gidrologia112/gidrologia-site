@@ -415,9 +415,9 @@ collections:
     required: false
   - label: Обложка
     name: cover
-    widget: image
+    widget: photo
     required: false
-    choose_url: false
+    hint: Фото уменьшится и загрузится само. Водяной знак ставится, если отмечена галочка.
   - label: Порядок
     name: order
     widget: number
@@ -444,8 +444,7 @@ collections:
     fields:
     - label: Фото
       name: src
-      widget: image
-      choose_url: false
+      widget: photo
     - label: Подпись
       name: caption
       widget: string
@@ -847,6 +846,13 @@ collections:
       name: since
       widget: number
       value_type: int
+    - label: Водяной знак на новых фото
+      name: watermark
+      widget: boolean
+      default: true
+      required: false
+      hint: Если включено, на фото, которые загружают в кабинете (галерея, магазин, проекты), ставится логотип «Гидрологии» в правом нижнем углу. Перед загрузкой знак можно снять галочкой. Уже загруженные
+        фото не меняются. Изменение настройки начинает действовать после публикации — потом обновите страницу кабинета.
     - label: Контакты
       name: contacts
       widget: object

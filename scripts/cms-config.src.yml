@@ -144,7 +144,7 @@ collections:
       - { label: "Тип", name: "kind", widget: "string", hint: "Например: Проект плавательного водоёма" }
       - { label: "Место", name: "place", widget: "string" }
       - { label: "Решение", name: "service", widget: "relation", collection: "uslugi", search_fields: ["title"], value_field: "slug", display_fields: ["title"], required: false }
-      - { label: "Обложка", name: "cover", widget: "image", required: false, choose_url: false }
+      - { label: "Обложка", name: "cover", widget: "photo", required: false, hint: "Фото уменьшится и загрузится само. Водяной знак ставится, если отмечена галочка." }
       - { label: "Порядок", name: "order", widget: "number", value_type: "int", default: 10 }
       - { label: "Тема в архиве форума", name: "forumTopic", widget: "number", value_type: "int", required: false, hint: "Номер из адреса темы: /arhiv-foruma/tema-218/ → 218. Можно не заполнять. Если указать — на странице объекта появится ссылка на историю строительства в архиве форума, а в теме — ссылка обратно на объект." }
       - { label: "Описание", name: "html", widget: "markdown", modes: ["rich_text", "raw"] }
@@ -154,7 +154,7 @@ collections:
         required: false
         summary: "{{fields.caption}}"
         fields:
-          - { label: "Фото", name: "src", widget: "image", choose_url: false }
+          - { label: "Фото", name: "src", widget: "photo" }
           - { label: "Подпись", name: "caption", widget: "string" }
       - { label: "Цвет заглушки", name: "tone", widget: "hidden", default: "#22465A" }
 
@@ -306,6 +306,7 @@ collections:
           - { label: "Название компании", name: "company", widget: "string" }
           - { label: "Подпись под логотипом", name: "tagline", widget: "string" }
           - { label: "Работаем с (год)", name: "since", widget: "number", value_type: "int" }
+          - { label: "Водяной знак на новых фото", name: "watermark", widget: "boolean", default: true, required: false, hint: "Если включено, на фото, которые загружают в кабинете (галерея, магазин, проекты), ставится логотип «Гидрологии» в правом нижнем углу. Перед загрузкой знак можно снять галочкой. Уже загруженные фото не меняются. Изменение настройки начинает действовать после публикации — потом обновите страницу кабинета." }
           - label: "Контакты"
             name: "contacts"
             widget: "object"
