@@ -5,13 +5,14 @@ import forum from '../../data/forum.json';
 import { getCollection } from 'astro:content';
 import { fmtDate } from '../../lib/content';
 import { projects } from '../../lib/data';
+import { sortTopics } from '../../lib/forum';
 export async function getStaticPaths() {
   const all = await getCollection('forum');
   return all.map((t) => ({ params: { id: String(t.data.id) }, props: { t: t.data } }));
 }
 const { t } = Astro.props;
 const sec = forum.forums.find((f) => f.slug === t.forum);
-const near = forum.topics.filter((x) => sec && x.forum === sec.id && x.id !== t.id).slice(0, 8);
+const near = sortTopics(forum.topics.filter((x) => sec && x.forum === sec.id && x.id !== t.id)).slice(0, 8);
 const first = t.posts[0];
 const desc = (forum.topics.find((x) => x.id === t.id)?.excerpt || t.title).slice(0, 180);
 const dup = forum.topics.filter((x) => x.title.trim() === t.title.trim()).length > 1;

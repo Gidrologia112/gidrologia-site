@@ -3,11 +3,12 @@ import Page from '../../layouts/Page.astro';
 import TopicList from '../../components/TopicList.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import forum from '../../data/forum.json';
+import { sortTopics } from '../../lib/forum';
 export function getStaticPaths() {
   return forum.forums.map((f) => ({ params: { section: f.slug } }));
 }
 const f = forum.forums.find((x) => x.slug === Astro.params.section)!;
-const topics = forum.topics.filter((t) => t.forum === f.id);
+const topics = sortTopics(forum.topics.filter((t) => t.forum === f.id));
 const others = forum.forums.filter((x) => x.id !== f.id);
 ---
 <Page

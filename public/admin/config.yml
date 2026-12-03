@@ -1289,3 +1289,35 @@ collections:
       - label: Название
         name: label
         widget: string
+- name: forum_order
+  label: Порядок тем архива
+  description: Какие темы архива форума показывать первыми. Все остальные темы идут от новых к старым сами.
+  editor:
+    preview: false
+  files:
+  - name: forum_order
+    label: Темы, которые показываются первыми
+    file: src/data/forum-order.json
+    format: json
+    fields:
+    - label: Темы наверху архива
+      name: pinned
+      widget: list
+      required: false
+      default: []
+      summary: Тема {{fields.id}}
+      hint: Темы из этого списка показываются первыми — в общем архиве, в своём разделе и в блоке «Ещё в разделе». Порядок — как в списке (строки можно перетаскивать). Все остальные темы идут от новых к
+        старым. Чтобы убрать тему с верха, удалите её из списка.
+      fields:
+      - label: Номер темы
+        name: id
+        widget: number
+        value_type: int
+        min: 1
+        hint: 'Номер — из адреса темы: например, /arhiv-foruma/tema-218/ → 218.'
+      - label: Порядок (необязательно)
+        name: order
+        widget: number
+        value_type: int
+        required: false
+        hint: 'Можно не заполнять — тогда темы идут так, как стоят в списке. Если заполнить: чем меньше число, тем выше тема (1 — самая первая).'
