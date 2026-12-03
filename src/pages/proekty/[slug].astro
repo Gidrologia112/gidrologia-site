@@ -3,6 +3,7 @@ import { md } from '../../lib/md';
 import { services, projects } from '../../lib/data';
 import Page from '../../layouts/Page.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
+import forum from '../../data/forum.json';
 
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.slug } }));
@@ -12,6 +13,8 @@ const p = projects.find((x) => x.slug === slug)!;
 const svc = services.find((s) => s.slug === p.service);
 const others = projects.filter((x) => x.slug !== p.slug);
 const html = (p as { html?: string }).html || '';
+// Ссылку на тему архива форума выводим, только если такая тема реально есть в архиве
+const topic = p.forumTopic ? forum.topics.find((t) => t.id === p.forumTopic) : undefined;
 ---
 <Page
   title={`${p.title} — проект | Гидрология`}
@@ -28,6 +31,13 @@ const html = (p as { html?: string }).html || '';
           <p style="margin:0;font-size:15px;line-height:1.6;color:var(--on-dark)">Пришлите техническое задание — предложим внешний вид водоёма и подберём оборудование.</p>
           <a href="/kontakty/#tz" class="btn btn-light" style="margin-top:18px;width:100%">Отправить ТЗ</a>
         </div>
+        {topic && (
+          <div class="aside-card">
+            <p class="lbl">Архив форума</p>
+            <a href={`/arhiv-foruma/tema-${topic.id}/`} class="h acc" style="font-size:22px">История строительства — в архиве форума →</a>
+            <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:var(--muted)">Фотографии и записи по ходу работ на этом объекте.</p>
+          </div>
+        )}
         {svc && (
           <div class="aside-card">
             <p class="lbl">Решение</p>

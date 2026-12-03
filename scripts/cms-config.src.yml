@@ -146,6 +146,7 @@ collections:
       - { label: "Решение", name: "service", widget: "relation", collection: "uslugi", search_fields: ["title"], value_field: "slug", display_fields: ["title"], required: false }
       - { label: "Обложка", name: "cover", widget: "image", required: false, choose_url: false }
       - { label: "Порядок", name: "order", widget: "number", value_type: "int", default: 10 }
+      - { label: "Тема в архиве форума", name: "forumTopic", widget: "number", value_type: "int", required: false, hint: "Номер из адреса темы: /arhiv-foruma/tema-218/ → 218. Можно не заполнять. Если указать — на странице объекта появится ссылка на историю строительства в архиве форума, а в теме — ссылка обратно на объект." }
       - { label: "Описание", name: "html", widget: "markdown", modes: ["rich_text", "raw"] }
       - label: "Фото проекта"
         name: "images"

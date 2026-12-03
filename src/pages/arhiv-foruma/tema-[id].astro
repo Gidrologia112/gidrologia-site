@@ -4,6 +4,7 @@ import CtaBlock from '../../components/CtaBlock.astro';
 import forum from '../../data/forum.json';
 import { getCollection } from 'astro:content';
 import { fmtDate } from '../../lib/content';
+import { projects } from '../../lib/data';
 export async function getStaticPaths() {
   const all = await getCollection('forum');
   return all.map((t) => ({ params: { id: String(t.data.id) }, props: { t: t.data } }));
@@ -14,6 +15,8 @@ const near = forum.topics.filter((x) => sec && x.forum === sec.id && x.id !== t.
 const first = t.posts[0];
 const desc = (forum.topics.find((x) => x.id === t.id)?.excerpt || t.title).slice(0, 180);
 const dup = forum.topics.filter((x) => x.title.trim() === t.title.trim()).length > 1;
+// Объекты, у которых в кабинете указана эта тема архива
+const linked = projects.filter((p) => p.forumTopic === t.id);
 const firstImg = t.posts.flatMap((p) => p.photos)[0]?.src || '';
 ---
 <Page
@@ -27,6 +30,12 @@ const firstImg = t.posts.flatMap((p) => p.photos)[0]?.src || '';
   <section>
     <div class="w sec-sm g-article">
       <div class="thread">
+        {linked.length > 0 && (
+          <div class="aside-card">
+            <p class="lbl">Продолжение: страница объекта</p>
+            {linked.map((p, i) => <a href={`/proekty/${p.slug}/`} class="h acc" style={`display:block;font-size:22px${i ? ';margin-top:10px' : ''}`}>{p.title} →</a>)}
+          </div>
+        )}
         {t.posts.map((p) => (
           <article class="fpost" id={`p${p.id}`}>
             <header><b>{p.author}</b><span>{fmtDate(p.date)}</span></header>

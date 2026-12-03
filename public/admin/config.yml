@@ -423,6 +423,13 @@ collections:
     widget: number
     value_type: int
     default: 10
+  - label: Тема в архиве форума
+    name: forumTopic
+    widget: number
+    value_type: int
+    required: false
+    hint: 'Номер из адреса темы: /arhiv-foruma/tema-218/ → 218. Можно не заполнять. Если указать — на странице объекта появится ссылка на историю строительства в архиве форума, а в теме — ссылка обратно
+      на объект.'
   - label: Описание
     name: html
     widget: markdown
