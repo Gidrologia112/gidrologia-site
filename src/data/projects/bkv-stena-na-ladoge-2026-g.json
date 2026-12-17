@@ -1,0 +1,65 @@
+{
+  "place": "Ладога",
+  "slug": "bkv-stena-na-ladoge-2026-g",
+  "html": "Фонтан создан на Ладоге по технологии БКВ - безопасный контактный водоём. У такого типа водоёма нет чаши с открытой водой. Вода стекает по стене и уходит в грунт, попадая в подземный резервуар с водой и установленным там насосом.",
+  "order": 10,
+  "tone": "#22465A",
+  "kind": "БКВ-фонтан",
+  "service": "vodoemy-bezopasnye-kaskadnye",
+  "cover": "/img/uploads/foto-20261217-foto-954x.jpg",
+  "title": "БКВ-стена на Ладоге. 2026 г.",
+  "images": [
+    {
+      "src": "/img/uploads/foto-20261217-bkv-stena-na-ladoge-2026-g-1grw.jpg",
+      "caption": "Подготовка подземного резервуара"
+    },
+    {
+      "src": "/img/uploads/foto-20261217-bkv-stena-na-ladoge-2026-g-a23i.jpg",
+      "caption": "Монтаж стены. Резервуар заполнен акваблоками"
+    },
+    {
+      "src": "/img/uploads/foto-20261217-bkv-stena-na-ladoge-2026-g-6d1r.jpg",
+      "caption": "Установка насосной камеры"
+    },
+    {
+      "src": "/img/uploads/foto-20261217-bkv-stena-na-ladoge-2026-g-l5zg.jpg",
+      "caption": "Монтаж насоса в насосной камере"
+    },
+    {
+      "src": "/img/uploads/foto-20261217-bkv-stena-na-ladoge-2026-g-o8cb.jpg",
+      "caption": "Проверка работы насоса"
+    },
+    {
+      "src": "/img/uploads/foto-20261217-bkv-stena-na-ladoge-2026-g-yn71.jpg",
+      "caption": "Монтаж проводки для подсветки"
+    },
+    {
+      "src": "/img/uploads/foto-20261217-bkv-stena-na-ladoge-2026-g-mecw.jpg",
+      "caption": "Декорирование стены"
+    },
+    {
+      "src": "/img/uploads/foto-20261217-bkv-stena-na-ladoge-2026-g-45lk.jpg",
+      "caption": "Прокладка трубопровода"
+    },
+    {
+      "src": "/img/uploads/foto-20261217-bkv-stena-na-ladoge-2026-g-74jp.jpg",
+      "caption": "Декорарование стены завершено"
+    },
+    {
+      "src": "/img/uploads/foto-20261217-bkv-stena-na-ladoge-2026-g-pyh5.jpg",
+      "caption": "БКВ-фонтан"
+    },
+    {
+      "src": "/img/uploads/foto-20261217-bkv-stena-na-ladoge-2026-g-7j27.jpg",
+      "caption": "БКВ-фонтан ночью"
+    },
+    {
+      "src": "/img/uploads/foto-20261217-bkv-stena-na-ladoge-2026-g-c6ta.jpg",
+      "caption": "БКВ-фонтан"
+    },
+    {
+      "src": "/img/uploads/foto-20261217-bkv-stena-na-ladoge-2026-g-fcvs.jpg",
+      "caption": "Мокрая стена"
+    }
+  ]
+}
