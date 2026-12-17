@@ -188,6 +188,19 @@ function formToken(force) {
 function armToken(form) {
   const go = () => { formToken(); };
   ['focusin', 'pointerdown', 'input'].forEach((ev) => form.addEventListener(ev, go, { once: true, passive: true }));
+  // Признаки ручного заполнения (поле «fh», проверяет send.php): события, которые порождает сам браузер
+  // (isTrusted) — ввод в имя/телефон (набор, вставка, автозаполнение), нажатия клавиш, касания.
+  // Бот, который вписывает значения скриптом, таких событий не даёт: его заявка уйдёт во вкладку «Спам».
+  const h = { i: 0, k: 0, p: 0, t0: 0 };
+  const mark = () => { if (!h.t0) h.t0 = Date.now(); };
+  form.addEventListener('input', (e) => { if (e.isTrusted && /^(name|phone)$/.test(e.target.name || '')) { h.i++; mark(); } }, { passive: true });
+  form.addEventListener('keydown', (e) => { if (e.isTrusted) { h.k++; mark(); } }, { passive: true });
+  form.addEventListener('pointerdown', (e) => { if (e.isTrusted) { h.p++; mark(); } }, { passive: true });
+  form._human = h;
+}
+function humanMark(form) {
+  const h = form._human || { i: 0, k: 0, p: 0, t0: 0 };
+  return [h.i, h.k, h.p, h.t0 ? Math.round((Date.now() - h.t0) / 1000) : 0].join('.');
 }
 async function withToken(form) {
   let t = await formToken();
@@ -195,7 +208,7 @@ async function withToken(form) {
   if (!t) return null;
   const wait = FT_MIN - (Date.now() - ftAt);
   if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-  const fd = new FormData(form); fd.set('ft', t);
+  const fd = new FormData(form); fd.set('ft', t); fd.set('fh', humanMark(form));
   return fd;
 }
 

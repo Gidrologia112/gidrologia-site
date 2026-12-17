@@ -107,7 +107,8 @@ if ($type === 'order') {
 }
 
 // Фильтр по содержанию: подозрительная заявка сохраняется со статусом «Спам» и не уходит на почту
-$spam = spam_reasons($name, $phone, $userText);
+$fh = mb_substr(trim((string) ($_POST['fh'] ?? '')), 0, 40);
+$spam = spam_reasons($name, $phone, $userText, $fh);
 
 // Файл (только для ТЗ)
 $attachment = null;
@@ -163,6 +164,7 @@ $saved = leads_save([
   'page' => mb_substr((string) ($_SERVER['HTTP_REFERER'] ?? ''), 0, 200),
   'created' => date('c'), 'consent' => true, 'order' => $order, 'consent_doc' => '/soglasie/ ред. 03.11.2026', 'ip' => mb_substr(client_ip(), 0, 100),
   'remote_addr' => mb_substr((string) ($_SERVER['REMOTE_ADDR'] ?? ''), 0, 60), // для проверки, за прокси ли сайт
+  'fh' => $fh, // признаки ручного заполнения: ввод.клавиши.касания.секунды (см. lib/antispam.php)
   'status' => $spam ? 'spam' : 'new',
 ] + ($spam ? ['spam_reason' => implode(', ', $spam)] : []), $attachment);
 
