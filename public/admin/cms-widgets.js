@@ -78,11 +78,35 @@
     drawWatermark(ctx, c.width, c.height, logo);
     return c;
   }
+  /* Каждый файл — со своим «отпечатком» (комментарий JPEG с именем файла сразу после начала файла).
+   * Зачем: Decap хранит загруженные, но ещё не сохранённые фото записи в списке, где номер файла —
+   * хэш его содержимого (decap-cms-core, actions/mediaLibrary.ts persistMedia: id = getBlobSHA(file);
+   * reducers/entryDraft.js ADD_DRAFT_ENTRY_MEDIA_FILE: mediaFiles.filterNot(file.id === payload.id)).
+   * Два файла с одинаковым содержимым под разными именами там затирают друг друга, и при сохранении
+   * в репозиторий уходит только последний. Так 17.12 потерялась обложка проекта: то же фото загрузили
+   * и обложкой, и в «Фото проекта» — сжатые копии вышли байт в байт одинаковыми. То же грозило
+   * маленьким фото в галерее (фото и миниатюра одинаковые) и одному фото в двух альбомах.
+   * Имя файла у нас всегда уникальное, значит и содержимое теперь уникально. Картинку это не меняет. */
+  function tagJpeg(blob, name) {
+    return blob.arrayBuffer().then(function (buf) {
+      var src = new Uint8Array(buf);
+      if (src[0] !== 0xFF || src[1] !== 0xD8) return new File([blob], name, { type: 'image/jpeg' });
+      var text = 'gidrologia.ru ' + String(name).replace(/[^\x20-\x7e]/g, '_').slice(0, 200);
+      var seg = new Uint8Array(4 + text.length), len = text.length + 2;
+      seg[0] = 0xFF; seg[1] = 0xFE; seg[2] = len >> 8; seg[3] = len & 255;
+      for (var i = 0; i < text.length; i++) seg[4 + i] = text.charCodeAt(i);
+      // после SOI и, если есть, после блока JFIF (APP0) — многие программы ждут его первым
+      var at = 2;
+      if (src[2] === 0xFF && src[3] === 0xE0) at = 4 + ((src[4] << 8) | src[5]);
+      if (at > src.length) at = 2;
+      return new File([src.subarray(0, at), seg, src.subarray(at)], name, { type: 'image/jpeg' });
+    });
+  }
   function shrink(bmp, max, name, logo) {
     var c = renderPhoto(bmp, max, logo);
     return new Promise(function (res, rej) {
-      c.toBlob(function (b) { b ? res(new File([b], name, { type: 'image/jpeg' })) : rej(new Error('toBlob')); }, 'image/jpeg', Q);
-    });
+      c.toBlob(function (b) { b ? res(b) : rej(new Error('toBlob')); }, 'image/jpeg', Q);
+    }).then(function (b) { return tagJpeg(b, name); });
   }
   // Для проверки из консоли браузера
   window.__gidroWatermark = { loadLogo: loadLogo, draw: drawWatermark, render: renderPhoto };
