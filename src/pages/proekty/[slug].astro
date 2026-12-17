@@ -3,6 +3,7 @@ import { md } from '../../lib/md';
 import { services, projects } from '../../lib/data';
 import Page from '../../layouts/Page.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
+import Photo from '../../components/Photo.astro';
 import forum from '../../data/forum.json';
 
 export function getStaticPaths() {
@@ -24,7 +25,19 @@ const topic = p.forumTopic ? forum.topics.find((t) => t.id === p.forumTopic) : u
 >
   <section>
     <div class="w sec-sm g-article">
-      <div class="prose" set:html={md(html)} />
+      <div>
+        <div class="prose" set:html={md(html)} />
+        {p.images.length > 0 && (
+          <div class="gal-grid proj-photos">
+            {p.images.map((im, i) => (
+              <figure>
+                <a href={im.src} target="_blank" rel="noopener" data-lb={im.caption || p.title}><Photo src={im.src} alt={im.caption || `${p.title} — фото ${i + 1}`} tone={p.tone} eager={i < 4} /></a>
+                {im.caption && <figcaption>{im.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        )}
+      </div>
       <aside class="aside">
         <div class="aside-card" style="background:var(--deep-2);border-color:var(--deep-2);color:var(--paper)">
           <p class="lbl" style="color:var(--on-dark-2)">Проект для вашего участка</p>

@@ -448,6 +448,8 @@ collections:
     - label: Подпись
       name: caption
       widget: string
+      required: false
+      hint: Можно не заполнять
   - label: Цвет заглушки
     name: tone
     widget: hidden

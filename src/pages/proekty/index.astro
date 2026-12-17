@@ -3,6 +3,9 @@ import { projects, gallery } from '../../lib/data';
 import Page from '../../layouts/Page.astro';
 import Photo from '../../components/Photo.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
+import { hasImg } from '../../lib/img';
+// Обложка, а если её файла нет (не загрузилась) — первое фото проекта
+const coverOf = (p: any) => (hasImg(p.cover) ? p.cover : p.images[0]?.src);
 const first = (g: any) => { const a = [...g.albums, ...g.groups.flatMap((x: any) => x.albums)][0]; return a ? (a.photos[0].thumb || a.photos[0].src) : ''; };
 ---
 <Page
@@ -17,7 +20,7 @@ const first = (g: any) => { const a = [...g.albums, ...g.groups.flatMap((x: any)
       <div class="cards">
         {projects.map((p) => (
           <a class="card" href={`/proekty/${p.slug}/`}>
-            <Photo label="Фото проекта" tone={p.tone} src={(p as { cover?: string }).cover || p.images[0]?.src} alt={p.title} />
+            <Photo label="Фото проекта" tone={p.tone} src={coverOf(p)} alt={p.title} />
             <div class="kind">{p.kind} · {p.place}</div>
             <div class="h name">{p.title}</div>
             <span class="go">Смотреть проект →</span>

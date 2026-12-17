@@ -155,7 +155,7 @@ collections:
         summary: "{{fields.caption}}"
         fields:
           - { label: "Фото", name: "src", widget: "photo" }
-          - { label: "Подпись", name: "caption", widget: "string" }
+          - { label: "Подпись", name: "caption", widget: "string", required: false, hint: "Можно не заполнять" }
       - { label: "Цвет заглушки", name: "tone", widget: "hidden", default: "#22465A" }
 
   - name: galereya

@@ -581,6 +581,10 @@ a:hover .arr { transform: translateX(6px); }
 .gal-grid a { display: block; }
 .gal-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
 .gal-group + .gal-group { margin-top: 88px; }
+/* фото на странице проекта: под текстом, с подписями */
+.proj-photos { margin-top: 40px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.proj-photos figure { margin: 0; }
+.proj-photos figcaption { font-size: 14px; line-height: 1.45; color: var(--muted); margin-top: 8px; }
 .gal-album { padding: 40px 0; border-top: 1px solid var(--line, #DAD5CC); }
 .gal-album:first-of-type { border-top: 0; padding-top: 0; }
 .gal-head { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: 32px; margin-bottom: 20px; align-items: baseline; }
