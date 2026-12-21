@@ -13,6 +13,7 @@ const { tz = false } = Astro.props;
     <div class="hp" aria-hidden="true"><label>Сайт<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <label class="fld">Имя<input type="text" name="name" autocomplete="name" required maxlength="100"></label>
     <label class="fld">Телефон<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required maxlength="30"></label>
+    <label class="fld">Электронная почта<input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="100"></label>
     <label class="fld"><span data-ft-label>{tz ? 'Кратко о техническом задании' : 'Расскажите об участке и задаче'}</span><textarea name="message" rows="3" maxlength="3000"></textarea></label>
     <label class="fld-file" data-ft-file hidden={!tz}>Файл ТЗ, план участка или эскиз (PDF, DOC, JPG, PNG, до 10 МБ)<input type="file" name="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"></label>
     <label class="consent"><input type="checkbox" name="consent" value="1" required><span>Даю <a href="/soglasie/" target="_blank">согласие на обработку персональных данных</a> и ознакомлен с&nbsp;<a href={site.links.privacy} target="_blank">политикой конфиденциальности</a></span></label>

@@ -51,10 +51,10 @@ if ($authed && isset($_GET['csv'])) {
   header('Content-Disposition: attachment; filename="zayavki-' . date('Y-m-d') . '.csv"');
   $out = fopen('php://output', 'w');
   fwrite($out, "\xEF\xBB\xBF");
-  fputcsv($out, ['Дата', 'Тип', 'Имя', 'Телефон', 'Сообщение', 'Страница', 'Статус', 'Заметка'], ';');
+  fputcsv($out, ['Дата', 'Тип', 'Имя', 'Телефон', 'Почта', 'Сообщение', 'Страница', 'Статус', 'Заметка'], ';');
   foreach (leads_all() as $l) {
     fputcsv($out, [date('d.m.Y H:i', strtotime($l['created'] ?? 'now')), (['tz' => 'ТЗ', 'order' => 'Заказ'][$l['type'] ?? ''] ?? 'Проект'),
-      $l['name'] ?? '', $l['phone'] ?? '', $l['message'] ?? '', $l['page'] ?? '', $STATUS[$l['status'] ?? 'new'] ?? '', $l['note'] ?? ''], ';');
+      $l['name'] ?? '', $l['phone'] ?? '', $l['email'] ?? ($l['order']['email'] ?? ''), $l['message'] ?? '', $l['page'] ?? '', $STATUS[$l['status'] ?? 'new'] ?? '', $l['note'] ?? ''], ';');
   }
   exit;
 }
@@ -118,7 +118,7 @@ if ($authed && isset($_GET['csv'])) {
     <?php foreach ($list as $l): $st = $l['status'] ?? 'new'; ?>
       <section class="lead <?= $st === 'new' ? 'new' : '' ?>" id="<?= $h($l['id']) ?>">
         <div>
-          <h3><?= $h($l['name'] ?? '') ?> · <a class="tel" href="tel:<?= $h(preg_replace('/[^\d+]/', '', (string) ($l['phone'] ?? ''))) ?>"><?= $h($l['phone'] ?? '') ?></a></h3>
+          <h3><?= $h($l['name'] ?? '') ?> · <a class="tel" href="tel:<?= $h(preg_replace('/[^\d+]/', '', (string) ($l['phone'] ?? ''))) ?>"><?= $h($l['phone'] ?? '') ?></a><?php $em = (string) ($l['email'] ?? ($l['order']['email'] ?? '')); if ($em !== ''): ?> · <a class="tel" href="mailto:<?= $h($em) ?>"><?= $h($em) ?></a><?php endif; ?></h3>
           <div class="meta">
             <span class="tag"><?= ['tz' => 'Техническое задание', 'order' => 'Заказ из магазина'][$l['type'] ?? ''] ?? 'Обсудить проект' ?></span>
             <?= $h(date('d.m.Y H:i', strtotime($l['created'] ?? 'now'))) ?>

@@ -185,6 +185,9 @@ function formToken(force) {
   }
   return ftPromise;
 }
+// Почта для ответа: обязательна во всех формах заявок
+const okEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
+
 function armToken(form) {
   const go = () => { formToken(); };
   ['focusin', 'pointerdown', 'input'].forEach((ev) => form.addEventListener(ev, go, { once: true, passive: true }));
@@ -193,7 +196,7 @@ function armToken(form) {
   // Бот, который вписывает значения скриптом, таких событий не даёт: его заявка уйдёт во вкладку «Спам».
   const h = { i: 0, k: 0, p: 0, t0: 0 };
   const mark = () => { if (!h.t0) h.t0 = Date.now(); };
-  form.addEventListener('input', (e) => { if (e.isTrusted && /^(name|phone)$/.test(e.target.name || '')) { h.i++; mark(); } }, { passive: true });
+  form.addEventListener('input', (e) => { if (e.isTrusted && /^(name|phone|email)$/.test(e.target.name || '')) { h.i++; mark(); } }, { passive: true });
   form.addEventListener('keydown', (e) => { if (e.isTrusted) { h.k++; mark(); } }, { passive: true });
   form.addEventListener('pointerdown', (e) => { if (e.isTrusted) { h.p++; mark(); } }, { passive: true });
   form._human = h;
@@ -239,6 +242,7 @@ function initForm() {
     msg.className = 'form-msg'; msg.textContent = '';
     const name = form.name.value.trim(), phone = form.phone.value.trim();
     if (!name || phone.replace(/\D/g, '').length < 10) { msg.classList.add('err'); msg.textContent = 'Укажите имя и телефон.'; return; }
+    if (!okEmail(form.email.value)) { msg.classList.add('err'); msg.textContent = 'Укажите электронную почту — на неё придёт ответ.'; return; }
     if (!form.consent.checked) { msg.classList.add('err'); msg.textContent = 'Нужно согласие на обработку персональных данных.'; return; }
     const file = form.file && form.file.files[0];
     if (file && file.size > 10 * 1024 * 1024) { msg.classList.add('err'); msg.textContent = 'Файл больше 10 МБ — пришлите его на почту.'; return; }
@@ -381,6 +385,7 @@ function initShop() {
     e.preventDefault();
     msg.className = 'form-msg'; msg.textContent = '';
     if (!form.name.value.trim() || form.phone.value.replace(/\D/g, '').length < 10) { msg.classList.add('err'); msg.textContent = 'Укажите имя и телефон.'; return; }
+    if (!okEmail(form.email.value)) { msg.classList.add('err'); msg.textContent = 'Укажите электронную почту — на неё придёт счёт и ответ.'; return; }
     if (!form.consent.checked) { msg.classList.add('err'); msg.textContent = 'Нужно согласие на обработку персональных данных.'; return; }
     const btn = $('button[type=submit]', form); btn.disabled = true;
     try {

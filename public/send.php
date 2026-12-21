@@ -72,12 +72,14 @@ function clean(string $key, int $max): string {
 }
 $name    = clean('name', 100);
 $phone   = clean('phone', 30);
+$email   = clean('email', 100);
 $type    = in_array($_POST['type'] ?? '', ['tz', 'order'], true) ? $_POST['type'] : 'project';
 $message = mb_substr(str_replace("\0", '', trim((string) ($_POST['message'] ?? ''))), 0, 3000);
 $userText = $message . "\n" . clean('city', 200); // то, что написал сам посетитель — для фильтра спама
 $consent = ($_POST['consent'] ?? '') === '1';
 
 if ($name === '' || strlen(preg_replace('/\D/', '', $phone)) < 10) reply(422, ['ok' => false, 'error' => 'Укажите имя и телефон.']);
+if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) reply(422, ['ok' => false, 'error' => 'Укажите электронную почту — на неё придёт ответ.']);
 if (!$consent) reply(422, ['ok' => false, 'error' => 'Нужно согласие на обработку персональных данных.']);
 
 // Заказ из магазина: состав и цены сверяем с каталогом сайта (magazin/catalog.json), а не верим браузеру
@@ -93,8 +95,6 @@ if ($type === 'order') {
     $lines[] = ['id' => (int) $id, 'title' => $p['t'], 'qty' => $qty, 'price' => (int) $p['p'], 'sum' => $sum, 'url' => 'https://gidrologia.ru/magazin/tovar/' . $p['s'] . '/'];
   }
   if (!$lines) reply(422, ['ok' => false, 'error' => 'Корзина пуста.']);
-  $email = clean('email', 100);
-  if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) reply(422, ['ok' => false, 'error' => 'Проверьте e-mail.']);
   $delivery = clean('delivery', 60);
   $city = clean('city', 200);
   $order = ['lines' => $lines, 'total' => $total, 'onRequest' => $onRequest, 'email' => $email, 'delivery' => $delivery, 'city' => $city];
@@ -102,7 +102,6 @@ if ($type === 'order') {
   foreach ($lines as $i => $l) $txt .= ($i + 1) . '. ' . $l['title'] . ' — ' . $l['qty'] . ' шт. × ' . ($l['price'] ? number_format($l['price'], 0, '', ' ') . ' ₽' : 'цена по запросу') . ' = ' . ($l['price'] ? number_format($l['sum'], 0, '', ' ') . ' ₽' : '—') . "\n   " . $l['url'] . "\n";
   $txt .= 'Итого: ' . number_format($total, 0, '', ' ') . ' ₽' . ($onRequest ? ' (+ позиции с ценой по запросу)' : '') . "\n";
   $txt .= 'Доставка: ' . ($delivery ?: '—') . ($city !== '' ? ', ' . $city : '') . "\n";
-  if ($email !== '') $txt .= "E-mail: {$email}\n";
   $message = $txt . ($message !== '' ? "\nКомментарий покупателя:\n" . $message : '');
 }
 
@@ -131,7 +130,7 @@ if ($type === 'tz' && !empty($_FILES['file']) && $_FILES['file']['error'] !== UP
 // Письмо
 $subject = $type === 'tz' ? 'Новое ТЗ с сайта gidrologia.ru' : ($type === 'order' ? 'Новый заказ из магазина gidrologia.ru' : 'Новая заявка с сайта gidrologia.ru');
 $body  = ($type === 'tz' ? "Тип: техническое задание\n" : ($type === 'order' ? "Тип: заказ из магазина\n" : "Тип: обсудить проект\n"));
-$body .= "Имя: {$name}\nТелефон: {$phone}\n\n";
+$body .= "Имя: {$name}\nТелефон: {$phone}\nПочта: {$email}\n\n";
 $body .= "Сообщение:\n" . ($message !== '' ? $message : '—') . "\n\n";
 $body .= 'Согласие на обработку ПДн: да, ' . date('d.m.Y H:i') . "\n";
 $body .= 'Страница: ' . mb_substr((string) ($_SERVER['HTTP_REFERER'] ?? ''), 0, 200) . "\n";
@@ -141,7 +140,7 @@ $headers = [
   'From: =?UTF-8?B?' . base64_encode('Сайт Гидрология') . '?= <' . MAIL_FROM . '>',
   'MIME-Version: 1.0',
 ];
-if (!empty($order['email'])) $headers[] = 'Reply-To: ' . $order['email'];
+$headers[] = 'Reply-To: ' . $email; // «Ответить» в почте — сразу клиенту
 
 if ($attachment) {
   $boundary = 'b' . bin2hex(random_bytes(12));
@@ -160,7 +159,7 @@ if ($attachment) {
 // Сохраняем заявку в журнал кабинета (/admin/zayavki/) — даже если письмо не уйдёт
 require_once __DIR__ . '/lib/leads.php';
 $saved = leads_save([
-  'type' => $type, 'name' => $name, 'phone' => $phone, 'message' => $message,
+  'type' => $type, 'name' => $name, 'phone' => $phone, 'email' => $email, 'message' => $message,
   'page' => mb_substr((string) ($_SERVER['HTTP_REFERER'] ?? ''), 0, 200),
   'created' => date('c'), 'consent' => true, 'order' => $order, 'consent_doc' => '/soglasie/ ред. 03.11.2026', 'ip' => mb_substr(client_ip(), 0, 100),
   'remote_addr' => mb_substr((string) ($_SERVER['REMOTE_ADDR'] ?? ''), 0, 60), // для проверки, за прокси ли сайт
