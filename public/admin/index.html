@@ -18,8 +18,51 @@
       var f = window.fetch;
       window.fetch = function (input, init) {
         if (typeof input === 'string' && input.indexOf('/admin/api/') !== -1) input = input.replace(/%2F/gi, '%252F');
-        return f.call(this, input, init);
+        var url = typeof input === 'string' ? input : (input && input.url) || '';
+        var p = f.call(this, input, init);
+        return url.indexOf('/admin/api/') === -1 ? p : p.then(explain);
       };
+      // Отказ сервера — понятными словами. Decap часть отказов показывает как «[object Object]»:
+      // берёт ответ целиком вместо текста из него. Поэтому ответу с ошибкой даём человеческий вид.
+      function explain(r) {
+        if (r.ok || r.status === 404 || r.status === 304) return r;
+        if (r.status === 401) showLogin();
+        var json = r.json;
+        r.json = function () {
+          return json.call(r).then(function (d) {
+            if (!d || typeof d !== 'object') return d;
+            var m = String(d.message || '');
+            var t = r.status === 401 ? 'закончился вход в кабинет. Войдите в новой вкладке и нажмите «Сохранить» ещё раз — текст не пропадёт'
+              : /rate limit/i.test(m) ? 'слишком много обращений к GitHub. Подождите час, не закрывая страницу, и сохраните ещё раз'
+              : r.status >= 500 ? 'сервер не ответил. Подождите минуту и сохраните ещё раз'
+              : (m || 'ошибка ' + r.status);
+            Object.defineProperty(d, 'toString', { value: function () { return t; }, enumerable: false });
+            return d;
+          });
+        };
+        return r;
+      }
+      // Вход действует 14 дней и может закончиться, пока запись открыта. Страницу не перезагружаем, чтобы не
+      // потерять текст: вход в соседней вкладке действует и здесь.
+      var bar = null;
+      function showLogin() {
+        if (bar || !document.body) return;
+        bar = document.createElement('div');
+        bar.setAttribute('role', 'alert');
+        bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:100000;background:#b3261e;color:#fff;font:16px/1.45 system-ui,sans-serif;padding:16px 24px;box-shadow:0 -2px 12px rgba(0,0,0,.25)';
+        bar.innerHTML = '<b>Вход в кабинет закончился.</b> Не закрывайте и не обновляйте эту страницу — текст на месте. '
+          + '<a href="/admin/vhod/" target="_blank" style="color:#fff;font-weight:700;text-decoration:underline">Войдите в новой вкладке</a>, вернитесь сюда и нажмите «Сохранить».';
+        document.body.appendChild(bar);
+        window.addEventListener('focus', recheck);
+      }
+      function recheck() {
+        f.call(window, '/admin/vhod/?me=1', { credentials: 'same-origin', cache: 'no-store' })
+          .then(function (r) { return r.json(); })
+          .then(function (me) {
+            if (!me.ok || !bar) return;
+            bar.remove(); bar = null; window.removeEventListener('focus', recheck);
+          }).catch(function () {});
+      }
     })();
   </script>
   <script src="https://unpkg.com/decap-cms@3.17.1/dist/decap-cms.js"></script>
