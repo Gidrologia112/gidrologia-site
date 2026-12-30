@@ -562,3 +562,16 @@ document.addEventListener('click', (e) => {
 // initMotion размечает блоки для появления, initReveal их показывает — эти двое последними.
 [initWater, initMenu, initTabs, initGeo, initScheme, initBeforeAfter, initKb, initForm, initLists, initCalc, initGallery, initShop, initMotion, initReveal]
   .forEach((f) => { try { f(); } catch (e) { console.error(e); } });
+
+// Раздел «Видео»: если файл ролика не открылся, вместо чёрного окна — понятная подпись
+document.querySelectorAll('.v-prose video').forEach((v) => {
+  const fail = () => {
+    if (v.networkState !== HTMLMediaElement.NETWORK_NO_SOURCE && !v.error) return;
+    const box = document.createElement('div');
+    box.className = 'v-off'; box.textContent = 'Ролик временно недоступен';
+    v.replaceWith(box);
+  };
+  const last = v.querySelector('source:last-of-type');
+  (last || v).addEventListener('error', () => setTimeout(fail, 0));
+  fail();
+});

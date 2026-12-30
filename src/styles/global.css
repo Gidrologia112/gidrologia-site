@@ -605,6 +605,21 @@ a:hover .arr { transform: translateX(6px); }
 /* видео */
 .video-box { position: relative; aspect-ratio: 16/9; border-radius: var(--r); overflow: hidden; background: var(--deep); }
 .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* раздел «Видео»: карточки по три в ряд; вертикальные ролики вписываются в то же окно целиком */
+.prose.v-prose { max-width: none; }
+.v-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px 20px; margin: 0 0 28px; }
+.v-prose .v-card { margin: 0; }
+.v-prose .v-card video, .v-prose .v-card .video-box, .v-yt { width: 100%; aspect-ratio: 16/9; margin: 0; border-radius: 12px; }
+.v-prose .v-card video { display: block; object-fit: contain; }
+.v-card figcaption { font-size: 15px; line-height: 1.4; margin-top: 10px; }
+.v-prose a.v-yt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: var(--deep); color: #fff; font-size: 14px; text-decoration: none; }
+.v-off { aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #E4DFD6; color: var(--muted); font-size: 14px; }
+.v-play { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.16); position: relative; }
+.v-play::after { content: ''; position: absolute; left: 19px; top: 15px; border: solid transparent; border-width: 9px 0 9px 15px; border-left-color: #fff; }
+.v-yt:hover .v-play { background: rgba(255,255,255,.3); }
+.v-prose table video, .v-prose table .v-yt { width: 260px; max-width: 100%; margin: 0; aspect-ratio: 4/3; }
+@media (max-width: 960px) { .v-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 560px) { .v-grid { grid-template-columns: minmax(0,1fr); } }
 
 /* калькулятор */
 .calc { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 48px; align-items: stretch; }

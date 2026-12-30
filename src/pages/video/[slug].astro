@@ -1,5 +1,5 @@
 ---
-import { md } from '../../lib/md';
+import { videoGrid } from '../../lib/video';
 import { services, video } from '../../lib/data';
 import Page from '../../layouts/Page.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
@@ -21,7 +21,7 @@ const others = video.filter((x) => x.slug !== v.slug);
   {svc && <a slot="hero" href={`/uslugi/${svc.slug}/`} class="btn btn-line" style="margin-top:28px">О решении: {svc.title} →</a>}
   <section>
     <div class="w sec-sm">
-      {v.html ? <div class="prose" style="max-width:880px" set:html={md(v.html)} /> : (
+      {v.html ? <div class="prose v-prose" set:html={videoGrid(v.html)} /> : (
         <div class="todo">Видео в этом разделе пока нет.</div>
       )}
       <div style="margin-top:72px">
